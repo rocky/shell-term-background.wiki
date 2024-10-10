@@ -10,35 +10,81 @@ Update `__version__` in `term_background/version.py`.
     $ source term_background/version.py # to set in POSIX shell
     $ echo $__version__
     $ git commit -m"Get ready for release $__version__" .
+	$ export PYMODULE_NAME=term_background
 
 
-# Update Changes
+# Update ChangeLog
 
     $ make ChangeLog
+    $ patch < ChangeLog-spell-corrected.diff
+	$ codespell ChangeLog
 
-Update `NEWS.md` from `ChangeLog`.
+# Update `NEWS.md` from `ChangeLog`. Then:
 
 
     $ make check
     $ git commit --amend .
     $ git push   # get CI testing going early
 
-http://rst.ninjs.org/ can be used for checking the RsT.
+# Make sure pyenv is running and check newer versions
+
+    $ ./admin-tools/check-newest-versions.sh
+
+# Python 3.6 to 3.10
+
+    $ ./admin-tools/merge-for-3.6.sh
+    $ git commit && git commit .
+    $ make check
+    $ ./admin-tools/check-3.6-3.10-versions.sh
+    $ git push origin HEAD
+
+# Python 3.3 to 3.5
+
+    $ ./admin-tools/merge-for-3.3.sh
+    $ make check
+    $ ./admin-tools/check-3.3-3.5-versions.sh
+    $ git push origin HEAD
+
+# Python 3.0 to 3.2
+
+    $ ./admin-tools/merge-for-3.0.sh
+    $ make check-full
+    $ admin-tools/check-3.0-3.2-versions.sh
+    $ git push origin HEAD
+
+# Python 2.4 to 2.7
+
+    $ ./admin-tools/merge-for-2.4.sh
+    $ make check-full
+    $ . ./admin-tools/check-2.4-2.7-versions.sh
+    $ git push origin HEAD
+
+# Make packages and tag
+
+Note that the order is from oldest to newest.
+
+    $ admin-tools/make-dist-2.4-2.7.sh
+    $ git tag release-python-2.4-$__version__
+	$ pyenv local 3.12
+    $ twine check dist/${PYMODULE_NAME}-$__version__*
+    $ . ./admin-tools/make-dist-3.0-3.2.sh
+    $ git tag release-python-3.0-$__version__
+    $ . ./admin-tools/make-dist-3.3-3.5.sh
+    $ git tag release-python-3.3-$__version__
+    $ . ./admin-tools/make-dist-3.6-3.10.sh
+    $ git tag release-python-3.6-$__version__
+    $ . ./admin-tools/make-dist-newest.sh
+    $ twine check dist/${PYMODULE_NAME}*.{whl,egg}
 
 # Check package from github
 
 Todo: turn this into a script in `admin-tools`
 
-	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.7.7  # Use a version that is not the most recent
-	$ pip install -e git://github.com/rocky/shell-term-background.git#egg=term-background
-	$ python -m term_background
+	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittestw
+	$ pyenv local 3.12.6 # Use a version that is not the most recent
+	$ pip install -e git+https://github.com/rocky/shell-term-background.git#egg=${PYMODULE_NAME}
+	$ python -m ${PYMODULE_NAME}
 	$ popd
-
-# Make packages and check
-
-    $ (cd ./admin-tools && bash ./make-dist.sh)
-	$ twine check dist/term_background-$__version__*
 
 # Release on Github
 
@@ -51,7 +97,7 @@ Todo: turn this into a script in `admin-tools`
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
 	$ pyenv local 3.7.7 # Use a version that is not the most recent
-	$ pip install -e git://github.com/rocky/shell-term-background.git@${__version__}#egg=term-background
+	$ pip install -e git://github.com/rocky/shell-term-background.git@${__version__}#egg=${PYMODULE_NAME}
 	$ python -m term_background
 	$ popd
 
@@ -59,7 +105,7 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/term_background-${__version__}*
+$ twine upload dist/${PYMODULE_NAME}-${__version__}*
 ```
 
 
