@@ -104,6 +104,7 @@ Todo: turn this into a script in `admin-tools`
 	$ pyenv local 3.7.7 # Use a version that is not the most recent
 	$ pip install -e git://github.com/rocky/shell-term-background.git@${__version__}#egg=${PYMODULE_NAME}
 	$ python -m term_background
+	$ pip uninstall shell-term-background
 	$ popd
 
 # Upload the release to PyPI
