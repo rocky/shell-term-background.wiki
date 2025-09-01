@@ -102,7 +102,7 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down the new tag
     $ pushd /tmp/gittest
-	$ pip install -e git://github.com/rocky/shell-term-background.git@${__version__}#egg=${PYMODULE_NAME}
+	$ pip install -e git+https://github.com/rocky/shell-term-background.git@${__version__}#egg=${PYMODULE_NAME}
 	$ python -m term_background
 	$ pip uninstall term_background
 	$ popd
