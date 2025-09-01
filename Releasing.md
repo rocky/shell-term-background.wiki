@@ -85,7 +85,7 @@ Note that the order is from oldest to newest.
 
 Todo: turn this into a script in `admin-tools`
 
-	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittestw
+	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.12.6 # Use a version that is not the most recent
 	$ pip install -e git+https://github.com/rocky/shell-term-background.git#egg=${PYMODULE_NAME}
 	$ python -m ${PYMODULE_NAME}
