@@ -10,7 +10,7 @@ Update `__version__` in `term_background/version.py`.
     $ source term_background/version.py # to set in POSIX shell
     $ echo $__version__
     $ git commit -m"Get ready for release $__version__" .
-	$ export PYMODULE_NAME=term_background
+    $ export PYMODULE_NAME=term_background
 
 
 # Update ChangeLog
@@ -81,7 +81,7 @@ Note that the order is from oldest to newest.
     $ . ./admin-tools/make-dist-newest.sh
     $ twine check dist/${PYMODULE_NAME}*.{whl,egg}
 
-# Check package from github
+# Check package from GitHub
 
 Todo: turn this into a script in `admin-tools`
 
@@ -89,9 +89,10 @@ Todo: turn this into a script in `admin-tools`
 	$ pyenv local 3.12.6 # Use a version that is not the most recent
 	$ pip install -e git+https://github.com/rocky/shell-term-background.git#egg=${PYMODULE_NAME}
 	$ python -m ${PYMODULE_NAME}
+	$ pip uninstall term_background
 	$ popd
 
-# Release on Github
+# Release on GitHub
 
 Goto https://github.com/rocky/shell-term-background/releases/new
 
@@ -99,12 +100,12 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 
 Todo: turn this into a script in `admin-tools`
 
-	$ git pull # to pull down new tag
+	$ git pull # to pull down the new tag
     $ pushd /tmp/gittest
 	$ pyenv local 3.7.7 # Use a version that is not the most recent
 	$ pip install -e git://github.com/rocky/shell-term-background.git@${__version__}#egg=${PYMODULE_NAME}
 	$ python -m term_background
-	$ pip uninstall shell-term-background
+	$ pip uninstall term_background
 	$ popd
 
 # Upload the release to PyPI
