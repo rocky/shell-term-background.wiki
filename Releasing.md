@@ -16,11 +16,16 @@ Update `__version__` in `term_background/version.py`.
 # Update ChangeLog
 
     $ make ChangeLog
-    $ patch < ChangeLog-spell-corrected.diff
-	$ codespell ChangeLog
+    $ codespell ChangeLog
 
-# Update `NEWS.md` from `ChangeLog`. Then:
+Fix errors and rename to ``ChangeLog.spell-corrected``
 
+    $ mv -v ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
+
+# Update ``Changes.rst`` from ``ChangeLog``
+
+Update ``Changes.rst`` from ``ChangeLog``. Then::
 
     $ make check
     $ git commit --amend .
@@ -35,7 +40,7 @@ Update `__version__` in `term_background/version.py`.
     $ ./admin-tools/merge-for-3.6.sh
     $ git commit && git commit .
     $ make check
-    $ ./admin-tools/check-3.6-3.10-versions.sh
+    $ ./admin-tools/check-3.6-3.11-versions.sh
     $ git push origin HEAD
 
 # Python 3.3 to 3.5
