@@ -1,3 +1,7 @@
+# Look at the PyPI page for errors in documentation
+
+Look at https://pypi.org/project/term_background/ and check over documentation. 
+
 # Get latest sources:
 
     $ git pull
