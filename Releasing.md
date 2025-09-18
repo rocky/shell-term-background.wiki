@@ -70,7 +70,7 @@ Update ``NEWS.md`` from ``ChangeLog``. Then::
     $ . ./admin-tools/check-2.4-2.7-versions.sh
     $ git push origin HEAD
 
-# Make packages and tag
+# Make packages.
 
 Note that the order is from oldest to newest.
 
