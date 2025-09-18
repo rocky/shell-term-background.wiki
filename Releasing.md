@@ -1,6 +1,6 @@
 # Look at the PyPI page for errors in documentation
 
-Look at https://pypi.org/project/term_background/ and check over documentation. 
+Look at https://pypi.org/project/term_background/ and check the documentation. 
 
 # Get latest sources:
 
@@ -75,17 +75,16 @@ Update ``NEWS.md`` from ``ChangeLog``. Then::
 Note that the order is from oldest to newest.
 
     $ admin-tools/make-dist-2.4-2.7.sh
-    $ git tag release-python-2.4-$__version__
-	$ pyenv local 3.12
     $ twine check dist/${PYMODULE_NAME}-$__version__*
-    $ . ./admin-tools/make-dist-3.0-3.2.sh
+    $ (cd dist && easy_ install xxx)
     $ git tag release-python-3.0-$__version__
-    $ . ./admin-tools/make-dist-3.3-3.5.sh
+    $ (cd dist && easy_ install xxx)
     $ git tag release-python-3.3-$__version__
+    $ (cd dist && pip xxx)
     $ . ./admin-tools/make-dist-3.6-3.10.sh
-    $ git tag release-python-3.6-$__version__
+    $ (cd dist && pip xxx)
     $ . ./admin-tools/make-dist-newest.sh
-    $ twine check dist/${PYMODULE_NAME}*.{whl,egg}
+    $ twine check dist/${PYMODULE_NAME}*.{whl,tar}
 
 # Check package from GitHub
 
