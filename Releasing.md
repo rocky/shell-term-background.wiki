@@ -27,9 +27,11 @@ Fix errors and rename to ``ChangeLog.spell-corrected``
     $ mv -v ChangeLog.orig ChangeLog
     $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
 
-# Update ``Changes.rst`` from ``ChangeLog``
+# Update ``NEWS.md``
 
-Update ``Changes.rst`` from ``ChangeLog``. Then::
+
+Update ``NEWS.md`` from ``ChangeLog``. Then::
+
 
     $ make check
     $ git commit --amend .
