@@ -84,7 +84,7 @@ Note that the order is from oldest to newest.
     $ . ./admin-tools/make-dist-3.6-3.10.sh
     $ (cd dist && pip xxx)
     $ . ./admin-tools/make-dist-newest.sh
-    $ twine check dist/${PYMODULE_NAME}*.{whl,tar}
+    $ twine check dist/term*.{whl,tar.gz}
 
 # Check package from GitHub
 
@@ -116,7 +116,7 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/${PYMODULE_NAME}-${__version__}*
+$ twine upload dist/term*-${__version__}*
 ```
 
 
